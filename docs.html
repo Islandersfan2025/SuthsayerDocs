@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SUTHSAYER // DOCUMENTATION</title>
+    <!-- Bootstrap 5 -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Modern Sans Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep-space: #020617; /* Slate-950 */
+            --accent-blue: #38bdf8;   /* Sky-400 */
+            --accent-violet: #818cf8; /* Indigo-400 */
+            --text-silver: #f1f5f9;   /* Slate-100 */
+            --card-border: rgba(56, 189, 248, 0.2);
+        }
+
+        body {
+            background-color: var(--bg-deep-space);
+            color: var(--text-silver);
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        h1, h2, h3, .nav-brand {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Subtle Gradient Glow */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 24px;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .glass-card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-2px);
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            background: rgba(2, 6, 23, 0.8);
+            border-right: 1px solid var(--card-border);
+            height: 100vh;
+            padding: 30px 20px;
+            position: sticky;
+            top: 0;
+        }
+
+        .nav-link {
+            color: var(--text-silver);
+            opacity: 0.6;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            opacity: 1;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent-blue);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-violet));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .content-area {
+            padding: 60px 40px;
+        }
+
+        code {
+            color: var(--accent-blue);
+            background: rgba(56, 189, 248, 0.05);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .badge-status {
+            background: rgba(56, 189, 248, 0.2);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 20px;
+        }
+
+        footer {
+            margin-top: 80px;
+            padding: 40px 0;
+            border-top: 1px solid var(--card-border);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-3 col-lg-2 sidebar d-none d-md-block">
+            <h4 class="mb-5 nav-brand">SUTHSAYER</h4>
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="#intro">Overview</a>
+                <a class="nav-link" href="#atproto">AT Protocol</a>
+                <a class="nav-link" href="#chainlink">Oracles</a>
+                <a class="nav-link" href="#sonic">Sonic Network</a>
+                <a class="nav-link" href="#api">API Reference</a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-9 col-lg-10 content-area">
+            
+            <header class="mb-5">
+                <span class="badge-status">Production Ready</span>
+                <h1 class="display-4 mt-3 gradient-text">System Documentation</h1>
+                <p class="lead">The architecture of the social-first prediction market.</p>
+            </header>
+
+            <section id="intro">
+                <h2 class="mb-4">Protocol Core</h2>
+                <div class="glass-card mb-4">
+                    <p>Suthsayer leverages decentralized social graphs to bootstrap liquidity and sentiment for prediction markets. Built on top of <strong>Chainlink</strong> and the <strong>AT Protocol</strong>, it ensures that every market is tied to real-world social discourse while remaining cryptographically secure.</p>
+                </div>
+            </section>
+
+            <section id="atproto" class="mt-5">
+                <h2 class="mb-4">AT Protocol Hooks</h2>
+                <p>Suthsayer interacts with the AT Protocol Firehose to identify "Prophetic Signals."</p>
+                <div class="row g-4">
+                    <div class="col-md-6">
+                        <div class="glass-card">
+                            <h5 class="text-white">Identity Integration</h5>
+                            <p class="small opacity-75">Users sign trades using their <code>did:plc</code> identity, linking social reputation to financial accuracy.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="glass-card">
+                            <h5 class="text-white">Lexicon Customization</h5>
+                            <p class="small opacity-75">Markets are defined via custom AT Protocol Lexicons, allowing for structured data exchange between Bluesky and Suthsayer.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="chainlink" class="mt-5">
+                <h2 class="mb-4">Oracle Infrastructure</h2>
+                <div class="glass-card border-start border-4 border-info">
+                    <p>Market resolution is handled through a hybrid model:</p>
+                    <ul class="mb-0">
+                        <li><strong>Price Feeds:</strong> Financial markets resolve via standard Chainlink Data Streams.</li>
+                        <li><strong>Functions:</strong> Social and custom event markets utilize Chainlink Functions to verify AT Protocol record states.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section id="sonic" class="mt-5">
+                <h2 class="mb-4">Sonic Deployment</h2>
+                <p>The high-speed Sonic L1 provides the execution environment for Suthsayer's order book and settlement logic.</p>
+                <div class="p-4 rounded-3" style="background: #0f172a; border: 1px solid var(--card-border);">
+                    <code class="d-block mb-2">Network: Sonic Mainnet</code>
+                    <code class="d-block mb-2">Contract Factory: 0xSuthsayer...</code>
+                    <code class="d-block">Chain ID: 14601</code>
+                </div>
+            </section>
+
+            <footer>
+                <div class="d-flex justify-content-between">
+                    <div>© 2026 Suthsayer Labs</div>
+                    <div>
+                        <a href="#" class="text-decoration-none text-white me-3">GitHub</a>
+                        <a href="#" class="text-decoration-none text-white">App</a>
+                    </div>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Bundle JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
